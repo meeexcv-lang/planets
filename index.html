@@ -9,7 +9,6 @@
       rel="stylesheet"
     />
     <style>
-      /* 1. НЕГІЗГІ СТИЛЬДЕР */
       * {
         margin: 0;
         padding: 0;
@@ -24,33 +23,32 @@
         min-height: 100vh;
       }
 
-      /* 2. НАВИГАЦИЯ ЖӘНЕ HOVER ЭФФЕКТІЛЕРІ */
-      header {
+      .site-header {
         border-bottom: 1px solid rgba(255, 255, 255, 0.2);
         padding: 0 40px;
       }
 
-      nav {
+      .navigation {
         display: flex;
         justify-content: space-between;
         align-items: center;
         height: 80px;
       }
 
-      .logo {
+      .brand-logo {
         font-family: "Antonio", sans-serif;
         letter-spacing: -1px;
         text-transform: uppercase;
       }
 
-      nav ul {
+      .nav-list {
         display: flex;
         list-style: none;
         gap: 30px;
         height: 100%;
       }
 
-      nav ul li {
+      .nav-item {
         font-size: 11px;
         font-weight: bold;
         letter-spacing: 1px;
@@ -63,100 +61,98 @@
         transition: 0.3s;
       }
 
-      nav ul li:hover {
+      .nav-item:hover {
         opacity: 1;
       }
 
-      /* Әр планетаның жеке hover түстері */
-      nav ul li:nth-child(1):hover {
+      /* Переименованные специфичные классы для планет */
+      .nav-item.item-mercury:hover {
         border-top-color: #def4fc;
-      } /* Mercury */
-      nav ul li:nth-child(2):hover {
+      }
+      .nav-item.item-venus:hover {
         border-top-color: #f7cc7f;
-      } /* Venus */
-      nav ul li:nth-child(3):hover,
-      nav ul li.active {
+      }
+      .nav-item.item-earth:hover,
+      .nav-item.active-tab {
         border-top-color: #6d2ed5;
         opacity: 1;
-      } /* Earth */
-      nav ul li:nth-child(4):hover {
+      }
+      .nav-item.item-mars:hover {
         border-top-color: #d14c32;
-      } /* Mars */
-      nav ul li:nth-child(5):hover {
+      }
+      .nav-item.item-jupiter:hover {
         border-top-color: #d83a34;
-      } /* Jupiter */
-      nav ul li:nth-child(6):hover {
+      }
+      .nav-item.item-saturn:hover {
         border-top-color: #cd5120;
-      } /* Saturn */
-      nav ul li:nth-child(7):hover {
+      }
+      .nav-item.item-uranus:hover {
         border-top-color: #1ec2a4;
-      } /* Uranus */
-      nav ul li:nth-child(8):hover {
+      }
+      .nav-item.item-neptune:hover {
         border-top-color: #2d68f0;
-      } /* Neptune */
+      }
 
-      /* 3. КОНТЕНТ БӨЛІМІ */
-      .container {
+      .main-wrapper {
         max-width: 1100px;
         margin: 80px auto;
         padding: 0 20px;
       }
 
-      .hero-section {
+      .display-section {
         display: flex;
         align-items: center;
         justify-content: space-between;
         margin-bottom: 80px;
       }
 
-      .planet-image {
+      .visual-box {
         flex: 1;
         display: flex;
         justify-content: center;
       }
 
-      .planet-image img {
+      .visual-box img {
         width: 100%;
         max-width: 450px;
       }
 
-      .content {
+      .text-area {
         max-width: 350px;
       }
 
-      .content h1 {
+      .text-area h1 {
         font-family: "Antonio", sans-serif;
         font-size: 80px;
         margin-bottom: 25px;
         text-transform: uppercase;
       }
 
-      .content p {
+      .text-area p {
         line-height: 1.6;
         opacity: 0.8;
         margin-bottom: 20px;
         font-size: 14px;
       }
 
-      .source {
+      .info-source {
         font-size: 14px;
         opacity: 0.5;
         margin-bottom: 40px;
       }
 
-      .source span {
+      .info-source span {
         text-decoration: underline;
         font-weight: bold;
       }
 
-      /* 4. БАТЫРМАЛАР (SIDE BUTTONS) */
-      .buttons {
+      .action-list {
         display: flex;
         flex-direction: column;
         gap: 15px;
       }
 
-      .btn {
+      .control-btn {
         background: transparent;
         border: 1px solid rgba(255, 255, 255, 0.2);
         color: white;
@@ -169,34 +165,33 @@
         transition: 0.3s;
       }
 
-      .btn span {
+      .control-btn span {
         opacity: 0.5;
         margin-right: 20px;
       }
 
-      .btn:hover {
+      .control-btn:hover {
         background-color: rgba(216, 216, 216, 0.2);
       }
 
-      .btn.earth {
+      .control-btn.active-btn {
         background-color: #6d2ed5;
         border-color: #6d2ed5;
       }
 
-      /* 5. СТАТИСТИКА (BOTTOM STATS) */
-      .stats {
+      .data-grid {
         display: flex;
         gap: 30px;
         justify-content: space-between;
       }
 
-      .stat-box {
+      .data-card {
         flex: 1;
         border: 1px solid rgba(255, 255, 255, 0.2);
         padding: 20px 25px;
       }
 
-      .stat-box h6 {
+      .data-card h6 {
         font-size: 11px;
         opacity: 0.5;
         letter-spacing: 1px;
@@ -204,7 +199,7 @@
         text-transform: uppercase;
       }
 
-      .stat-box h2 {
+      .data-card h2 {
         font-family: "Antonio", sans-serif;
         font-size: 40px;
         text-transform: uppercase;
@@ -212,97 +207,101 @@
     </style>
   </head>
   <body>
-    <header>
-      <nav>
-        <h2 class="logo">THE PLANETS</h2>
-        <ul>
-          <li class="mercury">MERCURY</li>
-          <li class="venus">VENUS</li>
-          <li class="earth">EARTH</li>
-          <li class="mars">MARS</li>
-          <li class="jupiter">JUPITER</li>
-          <li class="saturn">SATURN</li>
-          <li class="uranus">URANUS</li>
-          <li class="neptune">NEPTUNE</li>
+    <header class="site-header">
+      <nav class="navigation">
+        <h2 class="brand-logo">THE PLANETS</h2>
+        <ul class="nav-list">
+          <li class="nav-item item-mercury">MERCURY</li>
+          <li class="nav-item item-venus">VENUS</li>
+          <li class="nav-item item-earth active-tab">EARTH</li>
+          <li class="nav-item item-mars">MARS</li>
+          <li class="nav-item item-jupiter">JUPITER</li>
+          <li class="nav-item item-saturn">SATURN</li>
+          <li class="nav-item item-uranus">URANUS</li>
+          <li class="nav-item item-neptune">NEPTUNE</li>
         </ul>
       </nav>
     </header>
 
-    <main class="container">
-      <div class="hero-section">
-        <div class="planet-image">
-          <img class="image" src="earth.png" alt="Earth" />
+    <main class="main-wrapper">
+      <div class="display-section">
+        <div class="visual-box">
+          <img class="main-img" src="earth.png" alt="Earth" />
         </div>
 
-        <div class="content">
-          <h1 class="planet">EARTH</h1>
-          <p class="info">
+        <div class="text-area">
+          <h1 class="planet-title">EARTH</h1>
+          <p class="planet-desc">
             Third planet from the Sun and the only known planet to harbor life.
             About 29.2% of Earth's surface is land with remaining 70.8% is
             covered with water. Earth's distance from the Sun, physical
             properties and geological history have allowed life to evolve and
             thrive.
           </p>
-          <div class="source">Source: <span>Wikipedia</span> 🔗</div>
+          <div class="info-source">Source: <span>Wikipedia</span> 🔗</div>
 
-          <div class="buttons">
-            <button class="btn active"><span>01</span> OVERVIEW</button>
-            <button class="btn"><span>02</span> INTERNAL STRUCTURE</button>
-            <button class="btn"><span>03</span> SURFACE GEOLOGY</button>
+          <div class="action-list">
+            <button class="control-btn active-btn">
+              <span>01</span> OVERVIEW
+            </button>
+            <button class="control-btn">
+              <span>02</span> INTERNAL STRUCTURE
+            </button>
+            <button class="control-btn"><span>03</span> SURFACE GEOLOGY</button>
           </div>
         </div>
       </div>
 
-      <div class="stats">
-        <div class="stat-box">
+      <div class="data-grid">
+        <div class="data-card">
           <h6>ROTATION TIME</h6>
-          <h2 class="rotation">0.99 DAYS</h2>
+          <h2 class="val-rotation">0.99 DAYS</h2>
         </div>
-        <div class="stat-box">
+        <div class="data-card">
           <h6>REVOLUTION TIME</h6>
-          <h2 class="revolution">365.26 DAYS</h2>
+          <h2 class="val-revolution">365.26 DAYS</h2>
         </div>
-        <div class="stat-box">
+        <div class="data-card">
           <h6>RADIUS</h6>
-          <h2 class="radius">6,371 KM</h2>
+          <h2 class="val-radius">6,371 KM</h2>
         </div>
-        <div class="stat-box">
+        <div class="data-card">
           <h6>AVERAGE TEMP.</h6>
-          <h2 class="average">16°C</h2>
+          <h2 class="val-temp">16°C</h2>
         </div>
       </div>
     </main>
+
     <script>
-      let mercury = document.querySelector(".mercury");
-      let venus = document.querySelector(".venus");
-      let earth = document.querySelector(".earth");
-      let mars = document.querySelector(".mars");
-      let jupiter = document.querySelector(".jupiter");
-      let saturn = document.querySelector(".saturn");
-      let uranus = document.querySelector(".uranus");
-      let neptune = document.querySelector(".neptune");
-      let planet = document.querySelector(".planet");
-      let info = document.querySelector(".info");
-      let rotation = document.querySelector(".rotation");
-      let revolution = document.querySelector(".revolution");
-      let radius = document.querySelector(".radius");
-      let average = document.querySelector(".average");
-      let image = document.querySelector(".image");
-      let li = document.querySelectorAll("li");
-      for (let i = 0; i < li.length; i++) {
-        li[i].addEventListener("click", async function add() {
-          let URL = `./data.json`;
-          let promise = await fetch(URL);
-          let data = await promise.json();
-          planet.innerHTML = data.planets[i].name;
-          info.innerHTML = data.planets[i].description;
-          rotation.innerHTML = data.planets[i].orbital_period;
-          average.innerHTML = data.planets[i].average_temperature;
-          revolution.innerHTML = data.planets[i].ds;
-          radius.innerHTML = data.planets[i].km;
-          image.src = data.planets[i].image_url;
+      const planetTitle = document.querySelector(".planet-title");
+      const planetDesc = document.querySelector(".planet-desc");
+      const valRotation = document.querySelector(".val-rotation");
+      const valRevolution = document.querySelector(".val-revolution");
+      const valRadius = document.querySelector(".val-radius");
+      const valTemp = document.querySelector(".val-temp");
+      const mainImg = document.querySelector(".main-img");
+      const navItems = document.querySelectorAll(".nav-item");
+
+      navItems.forEach((item, i) => {
+        item.addEventListener("click", async function () {
+          try {
+            const URL = `./data.json`;
+            const response = await fetch(URL);
+            const data = await response.json();
+            const planetData = data.planets[i];
+
+            planetTitle.innerHTML = planetData.name;
+            planetDesc.innerHTML = planetData.description;
+            valRotation.innerHTML = planetData.orbital_period;
+            valTemp.innerHTML = planetData.average_temperature;
+            valRevolution.innerHTML = planetData.ds;
+            valRadius.innerHTML = planetData.km;
+            mainImg.src = planetData.image_url;
+          } catch (error) {
+            console.error("Error:", error);
+          }
         });
-      }
+      });
     </script>
   </body>
 </html>
